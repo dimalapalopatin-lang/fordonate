@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Scan Me</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', sans-serif;
+      background: linear-gradient(135deg, #000000, #8B0000);
+      color: white;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      height: 100vh;
+      text-align: center;
+    }
+
+    h1 {
+      font-size: 3em;
+      margin-bottom: 20px;
+      letter-spacing: 2px;
+    }
+
+    .card-section {
+      background-color: rgba(255, 255, 255, 0.1);
+      padding: 20px 30px;
+      border-radius: 15px;
+      margin-bottom: 30px;
+    }
+
+    .card-number {
+      font-size: 1.5em;
+      margin-bottom: 10px;
+      user-select: all;
+    }
+
+    .copy-btn {
+      padding: 10px 20px;
+      font-size: 1em;
+      border: none;
+      border-radius: 10px;
+      background-color: #ff3333;
+      color: white;
+      cursor: pointer;
+      transition: background-color 0.3s;
+    }
+
+    .copy-btn:hover {
+      background-color: #cc0000;
+    }
+
+    .links a {
+      display: block;
+      margin: 10px;
+      color: #fff;
+      font-size: 1.2em;
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+
+    .links a:hover {
+      color: #ff6666;
+    }
+
+    footer {
+      margin-top: 30px;
+      font-size: 0.8em;
+      opacity: 0.5;
+    }
+  </style>
+</head>
+<body>
+  <h1>Проскануй мене</h1>
+
+  <div class="card-section">
+    <div class="card-number" id="card-number">4790 7299 5888 9370</div>
+    <button class="copy-btn" onclick="copyCard()">Copy</button>
+  </div>
+
+  <div class="links">
+    <a href="https://open.spotify.com/artist/4OT9kILqfxxZDUPVoH1VD7" target="_blank">Spotify</a>
+    <a href="https://www.tiktok.com/@lapatindima?_t=ZM-8yx1vF1Vwfu&_r=1" target="_blank">TikTok</a>
+    <a href="https://www.instagram.com/lapa_dimalopatin?igsh=MXM4eG9sbGwydmIwMA%3D%3D&utm_source=qr" target="_blank">Instagram</a>
+  </div>
+
+  <footer>© Lapa Dima</footer>
+
+  <script>
+    function copyCard() {
+      const cardText = document.getElementById('card-number').textContent;
+      navigator.clipboard.writeText(cardText).then(() => {
+        alert("Card number copied!");
+      });
+    }
+  </script>
+</body>
+</html>
